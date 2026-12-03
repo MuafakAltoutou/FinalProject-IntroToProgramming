@@ -19,5 +19,34 @@ public class Address {
         QC, ON, BC, AB, MB, SK, NB, PEI, NL, NS
     }
 
-    
+    /**
+     * checks if a postal code is valid, the format must be CDCDCD (C is a letter, D is a digit)
+     * @param postalCode the postal code to check
+     * @return true if the postal code is valid, otherwise false
+     */
+    static boolean isPostalCodeValid(String postalCode) {
+        if (postalCode.length() != 6) {
+            return false;
+        }
+
+        String upperCode = postalCode.toUpperCase();
+
+        for (int i = 0; i < upperCode.length(); i++) {
+            char c = upperCode.charAt(i);
+
+            if (i % 2 == 0) {
+                
+                if (c < 'A' || c > 'Z') {
+                    return false;
+                }
+            } else {
+
+                if (c < '0' || c > '9') {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
 }
