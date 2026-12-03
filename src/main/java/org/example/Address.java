@@ -19,6 +19,21 @@ public class Address {
         QC, ON, BC, AB, MB, SK, NB, PEI, NL, NS
     }
 
+
+    public Address(int streetNo, String street, Province province, String postalCode) {
+        if (isPostalCodeValid(postalCode)) {
+            this.streetNo = streetNo;
+            this.street = street;
+            this.province = province;
+            this.postalCode = postalCode;
+        } else {
+            this.streetNo = Integer.parseInt(null);
+            this.street = null;
+            this.province = null;
+            this.postalCode = null;
+        }
+    }
+
     /**
      * checks if a postal code is valid, the format must be CDCDCD (C is a letter, D is a digit)
      * @param postalCode the postal code to check
@@ -35,7 +50,7 @@ public class Address {
             char c = upperCode.charAt(i);
 
             if (i % 2 == 0) {
-                
+
                 if (c < 'A' || c > 'Z') {
                     return false;
                 }
