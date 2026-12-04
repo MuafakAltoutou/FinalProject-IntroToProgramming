@@ -3,17 +3,23 @@ package org.example;
 public class Department {
     private String id;
     private String departmentName;
+
     private static int nextId = 1;
 
     public Department(String departmentName) {
-        if (nextId < 10) {
-            this.id = "D0" + nextId;
-        } else {
-            this.id = "D" + nextId;
-        }
+        if (isDepartmentNameValid(departmentName)) {
+            if (nextId < 10) {
+                this.id = "D0" + nextId;
+            } else {
+                this.id = "D" + nextId;
+            }
 
-        nextId++;
-        this.departmentName = departmentName;
+            nextId++;
+            this.departmentName = departmentName;
+        } else {
+            this.id = null;
+            this.departmentName = null;
+        }
     }
 
     /**
@@ -32,4 +38,5 @@ public class Department {
 
         return true;
     }
+
 }
