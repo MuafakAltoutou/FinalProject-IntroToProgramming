@@ -1,6 +1,7 @@
 package org.example;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class Student {
     private String studentId;
@@ -24,4 +25,26 @@ public class Student {
         this.department = department;
         this.registeredCourses = new ArrayList<Course>();
     }
+
+    /**
+     * registers a course for this student
+     * @param course the course to register
+     * @return true if the course was registered, false if it was already registered
+     */
+    public boolean registerCourse(Course course) {
+        if (registeredCourses.contains(course)) {
+            return false;
+        }
+
+        registeredCourses.add(course);
+        course.getRegisteredStudents().add(this);
+
+        for (List<Double> assignmentScores : course.getScores()) {
+            assignmentScores.add(null);
+        }
+
+        return true;
+    }
+
+    
 }
