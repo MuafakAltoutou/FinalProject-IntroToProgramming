@@ -61,4 +61,14 @@ public class Student {
 
         return true;
     }
+
+    public String toSimplifiedString() {
+        return "Student{" +
+                "studentId='" + studentId + '\'' +
+                ", studentName='" + studentName + '\'' +
+                ", departmentName='" + department.getDepartmentName() + '\'' +
+                '}';
+    }
+
+    
 }
