@@ -46,5 +46,19 @@ public class Student {
         return true;
     }
 
-    
+    /**
+     * drops a course for this student
+     * @param course the course to drop
+     * @return true if the course was dropped, false if it was not registered
+     */
+    public boolean dropCourse(Course course) {
+        if (!registeredCourses.contains(course)) {
+            return false;
+        }
+
+        registeredCourses.remove(course);
+        course.getRegisteredStudents().remove(this);
+
+        return true;
+    }
 }
