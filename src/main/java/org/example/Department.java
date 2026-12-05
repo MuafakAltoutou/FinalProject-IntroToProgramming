@@ -16,12 +16,7 @@ public class Department {
 
     public Department(String departmentName) {
         if (isDepartmentNameValid(departmentName)) {
-            if (nextId < 10) {
-                this.id = "D0" + nextId;
-            } else {
-                this.id = "D" + nextId;
-            }
-
+            this.id = "D" + String.format("%02d", nextId);
             nextId++;
             this.departmentName = departmentName;
         } else {
