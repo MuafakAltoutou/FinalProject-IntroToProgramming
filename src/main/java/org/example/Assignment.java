@@ -33,4 +33,25 @@ public class Assignment {
         }
     }
 
+    /**
+     * calculates the average score of the assignment, ignoring students without a score
+     * @return the average score, or 0 if there are no scores
+     */
+    public double calcAssignmentAvg() {
+        double sum = 0;
+        int count = 0;
+
+        for (Integer score : scores) {
+            if (score != null) {
+                sum += score;
+                count++;
+            }
+        }
+
+        if (count == 0) {
+            return 0;
+        }
+
+        return sum / count;
+    }
 }
