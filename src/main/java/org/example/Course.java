@@ -67,4 +67,18 @@ public class Course {
 
         return true;
     }
+
+    /**
+     * converts a student to a simple string with the id, name and department name
+     * @return the simplified string
+     */
+    public String toSimplifiedString() {
+        return "Student{" +
+                "studentId='" + studentId + '\'' +
+                ", studentName='" + studentName + '\'' +
+                ", departmentName='" + department.getDepartmentName() + '\'' +
+                '}';
+    }
+
+    
 }
