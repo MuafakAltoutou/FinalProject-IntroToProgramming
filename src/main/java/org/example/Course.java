@@ -1,5 +1,6 @@
 package org.example;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Course {
@@ -10,4 +11,12 @@ public class Course {
     private List<Assignment> assignments;
 
     static int nextId = 1;
+
+    public boolean isAssignmentWeightValid() {
+        double sum = 0;
+        for (Assignment a : assignments) {
+            sum += a.getWeight();
+        }
+        return Math.abs(sum - 100) < 0.0001;
+    }
 }
