@@ -43,4 +43,28 @@ public class Course {
 
         return true;
     }
+
+    /**
+     * drops a course for this student, and removes the student's scores from the course
+     * @param course the course to drop
+     * @return true if the course was dropped, false if it was not registered
+     */
+    public boolean dropCourse(Course course) {
+        if (!registeredCourses.contains(course)) {
+            return false;
+        }
+
+        registeredCourses.remove(course);
+
+        int idx = course.getRegisteredStudents().indexOf(this);
+
+        for (Assignment assignment : course.getAssignments()) {
+            assignment.getScores().remove(idx);
+        }
+
+        course.getFinalScores().remove(idx);
+        course.getRegisteredStudents().remove(idx);
+
+        return true;
+    }
 }
