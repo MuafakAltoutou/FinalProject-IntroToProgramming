@@ -80,5 +80,22 @@ public class Course {
                 '}';
     }
 
-    
+    @Override
+    public String toString() {
+        String message = "Student{" +
+                "studentId='" + studentId + '\'' +
+                ", studentName='" + studentName + '\'' +
+                ", gender=" + gender +
+                ", address=" + address +
+                ", department=" + department +
+                ", registeredCourses=[";
+
+        for (Course course : registeredCourses) {
+            message += course.toSimplifiedString() + ", ";
+        }
+
+        message += "]}";
+
+        return message;
+    }
 }
