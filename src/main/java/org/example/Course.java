@@ -26,4 +26,21 @@ public class Course {
 
         return Math.abs(sum - 100) < 0.00001;
     }
+
+    /**
+     * registers a student, and adds a null score for the student in every assignment and in the final scores
+     * @param student the student to register
+     * @return true after the student is registered
+     */
+    public boolean registerStudent(Student student) {
+        Student.add(student);
+
+        for (Assignment assignment : assignments) {
+            assignment.getScores().add(null);
+        }
+
+        finalScores.add(null);
+
+        return true;
+    }
 }
