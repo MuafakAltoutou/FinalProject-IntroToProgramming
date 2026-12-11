@@ -15,5 +15,13 @@ public class UtilTest {
         assertEquals(expResult, result);
     }
 
+    @Test
+    @DisplayName("toTitleCase: Muafak Altoutou")
+    void testToTitleCase_alreadyTitleCase() {
+        String input = "Muafak Altoutou";
+        String expResult = "Muafak Altoutou";
+        String result = Util.toTitleCase(input);
+        assertEquals(expResult, result);
+    }
     
 }
