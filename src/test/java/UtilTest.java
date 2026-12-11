@@ -42,5 +42,14 @@ public class UtilTest {
         assertEquals(expResult, result);
     }
 
+    @Test
+    @DisplayName("toTitleCase: empty string")
+    void testToTitleCase_emptyString() {
+        String input = "";
+        String expResult = "";
+        String result = Util.toTitleCase(input);
+        assertEquals(expResult, result);
+    }
+
     
 }
