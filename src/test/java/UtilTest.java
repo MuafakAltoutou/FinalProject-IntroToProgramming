@@ -33,5 +33,14 @@ public class UtilTest {
         assertEquals(expResult, result);
     }
 
+    @Test
+    @DisplayName("toTitleCase: a")
+    void testToTitleCase_oneLetter() {
+        String input = "a";
+        String expResult = "A";
+        String result = Util.toTitleCase(input);
+        assertEquals(expResult, result);
+    }
+
     
 }
