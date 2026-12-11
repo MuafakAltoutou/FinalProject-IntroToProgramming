@@ -51,5 +51,13 @@ public class UtilTest {
         assertEquals(expResult, result);
     }
 
-    
+    @Test
+    @DisplayName("toTitleCase: muafak  altoutou (two spaces)")
+    void testToTitleCase_twoSpaces() {
+        String input = "muafak  altoutou";
+        String expResult = "Muafak  Altoutou";
+        String result = Util.toTitleCase(input);
+        assertEquals(expResult, result);
+    }
 }
+
