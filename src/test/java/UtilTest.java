@@ -6,5 +6,14 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class UtilTest {
 
+    @Test
+    @DisplayName("toTitleCase: muafak altoutou")
+    void testToTitleCase_lowerCase() {
+        String input = "muafak altoutou";
+        String expResult = "Muafak Altoutou";
+        String result = Util.toTitleCase(input);
+        assertEquals(expResult, result);
+    }
+
     
 }
