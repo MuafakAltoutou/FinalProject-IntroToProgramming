@@ -51,5 +51,12 @@ public class AddressTest {
         assertEquals(expResult, result);
     }
 
-    
+    @Test
+    @DisplayName("isPostalCodeValid: empty string")
+    void testIsPostalCodeValid_emptyString() {
+        String input = "";
+        boolean expResult = false;
+        boolean result = Address.isPostalCodeValid(input);
+        assertEquals(expResult, result);
+    }
 }
