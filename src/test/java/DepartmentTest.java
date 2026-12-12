@@ -23,6 +23,13 @@ public class DepartmentTest {
         boolean result = Department.isDepartmentNameValid(input);
         assertEquals(expResult, result);
     }
-
     
+    @Test
+    @DisplayName("isDepartmentNameValid: empty string")
+    void testIsDepartmentNameValid_emptyString() {
+        String input = "";
+        boolean expResult = true;
+        boolean result = Department.isDepartmentNameValid(input);
+        assertEquals(expResult, result);
+    }
 }
