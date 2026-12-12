@@ -42,5 +42,14 @@ public class AddressTest {
         assertEquals(expResult, result);
     }
 
-   
+    @Test
+    @DisplayName("isPostalCodeValid: A1B2C-")
+    void testIsPostalCodeValid_symbol() {
+        String input = "A1B2C-";
+        boolean expResult = false;
+        boolean result = Address.isPostalCodeValid(input);
+        assertEquals(expResult, result);
+    }
+
+    
 }
