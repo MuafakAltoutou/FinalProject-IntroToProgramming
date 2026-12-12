@@ -33,5 +33,14 @@ public class AddressTest {
         assertEquals(expResult, result);
     }
 
-    
+    @Test
+    @DisplayName("isPostalCodeValid: ABCDEF")
+    void testIsPostalCodeValid_onlyLetters() {
+        String input = "ABCDEF";
+        boolean expResult = false;
+        boolean result = Address.isPostalCodeValid(input);
+        assertEquals(expResult, result);
+    }
+
+   
 }
