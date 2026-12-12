@@ -24,5 +24,14 @@ public class AddressTest {
         assertEquals(expResult, result);
     }
 
+    @Test
+    @DisplayName("isPostalCodeValid: 123456")
+    void testIsPostalCodeValid_onlyDigits() {
+        String input = "123456";
+        boolean expResult = false;
+        boolean result = Address.isPostalCodeValid(input);
+        assertEquals(expResult, result);
+    }
+
     
 }
