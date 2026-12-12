@@ -15,5 +15,14 @@ public class DepartmentTest {
         assertEquals(expResult, result);
     }
 
+    @Test
+    @DisplayName("isDepartmentNameValid: R&D")
+    void testIsDepartmentNameValid_symbol() {
+        String input = "R&D";
+        boolean expResult = false;
+        boolean result = Department.isDepartmentNameValid(input);
+        assertEquals(expResult, result);
+    }
+
     
 }
