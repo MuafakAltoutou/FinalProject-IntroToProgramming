@@ -29,7 +29,7 @@ public class Department {
      * @param departmentName the department name to check
      * @return true if the name only contains letters or spaces, otherwise false
      */
-    static boolean isDepartmentNameValid(String departmentName) {
+    public static boolean isDepartmentNameValid(String departmentName) {
         for (int i = 0; i < departmentName.length(); i++) {
             char c = departmentName.charAt(i);
 
