@@ -15,5 +15,14 @@ public class AddressTest {
         assertEquals(expResult, result);
     }
 
+    @Test
+    @DisplayName("isPostalCodeValid: a1b2c3")
+    void testIsPostalCodeValid_lowerCase() {
+        String input = "a1b2c3";
+        boolean expResult = true;
+        boolean result = Address.isPostalCodeValid(input);
+        assertEquals(expResult, result);
+    }
+
     
 }
