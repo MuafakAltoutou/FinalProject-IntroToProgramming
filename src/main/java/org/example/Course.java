@@ -137,6 +137,28 @@ public class Course {
     }
 
     /**
+     * calculates the average of the final scores, ignoring students without a final score
+     * @return the average final score, or 0 if there are no final scores
+     */
+    private double calcFinalAvg() {
+        double sum = 0;
+        int count = 0;
+
+        for (Integer score : finalScores) {
+            if (score != null) {
+                sum += score;
+                count++;
+            }
+        }
+
+        if (count == 0) {
+            return 0;
+        }
+
+        return sum / count;
+    }
+
+    /**
      * converts a student to a simple string with the id, name and department name
      * @return the simplified string
      */
