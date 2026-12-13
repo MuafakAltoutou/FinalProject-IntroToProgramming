@@ -4,7 +4,7 @@ import org.example.Student;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class CourseTest {
 
@@ -39,5 +39,24 @@ public class CourseTest {
         assertEquals(expResult, result[0]);
     }
 
+    @Test
+    @DisplayName("registerStudent: adds a null score for each assignment and the final score")
+    void testRegisterStudent_addsNullScores() {
+        Department department = new Department("Computer Science");
+        Course course = new Course("Programming", 3, department);
+        Student student = new Student("Muafak Altoutou", Student.Gender.MALE, null, department);
 
+        course.addAssignment("Assignment01", 50);
+        course.addAssignment("Exam01", 50);
+        boolean result = course.registerStudent(student);
+
+        assertTrue(result);
+        assertEquals(1, course.getRegisteredStudents().size());
+        assertEquals(1, course.getFinalScores().size());
+        assertNull(course.getFinalScores().get(0));
+        assertNull(course.getAssignments().get(0).getScores().get(0));
+        assertNull(course.getAssignments().get(1).getScores().get(0));
+    }
+
+    
 }
