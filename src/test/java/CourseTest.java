@@ -1,5 +1,6 @@
 import org.example.Course;
 import org.example.Department;
+import org.example.Student;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -20,7 +21,23 @@ public class CourseTest {
         assertEquals(expResult, result);
     }
 
-    
+    @Test
+    @DisplayName("calcStudentsAverage: weights 30 and 70, scores 100 and 50")
+    void testCalcStudentsAverage_differentWeights() {
+        Department department = new Department("Computer Science");
+        Course course = new Course("Programming", 3, department);
+        Student student = new Student("Yi Wang", Student.Gender.MALE, null, department);
+
+        course.registerStudent(student);
+        course.addAssignment("Assignment01", 30);
+        course.addAssignment("Exam01", 70);
+        course.getAssignments().get(0).getScores().set(0, 100);
+        course.getAssignments().get(1).getScores().set(0, 50);
+
+        int expResult = 65;
+        int[] result = course.calcStudentsAverage();
+        assertEquals(expResult, result[0]);
+    }
 
 
 }
