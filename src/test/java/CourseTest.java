@@ -80,5 +80,15 @@ public class CourseTest {
         assertEquals(expResult, result[0]);
     }
 
+    @Test
+    @DisplayName("isAssignmentWeightValid: no assignments")
+    void testIsAssignmentWeightValid_noAssignments() {
+        Course course = new Course("Programming", 3, new Department("Computer Science"));
+
+        boolean expResult = false;
+        boolean result = course.isAssignmentWeightValid();
+        assertEquals(expResult, result);
+    }
+
     
 }
