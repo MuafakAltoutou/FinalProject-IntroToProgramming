@@ -17,6 +17,7 @@ public class Course {
     private Department department;
     private List<Assignment> assignments;
     private List<Student> registeredStudents;
+    private List<Integer> finalScores;
 
     static int nextId = 1;
 
