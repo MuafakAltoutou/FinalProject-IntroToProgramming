@@ -3,6 +3,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class AssignmentTest {
 
@@ -32,5 +33,19 @@ public class AssignmentTest {
         assertEquals(expResult, result, 0.00001);
     }
 
-    
+    @Test
+    @DisplayName("generateRandomScore: every score is in [0, 100]")
+    void testGenerateRandomScore_range() {
+        Assignment assignment = new Assignment("Quiz", 20);
+
+        for (int i = 0; i < 200; i++) {
+            assignment.getScores().add(null);
+        }
+
+        assignment.generateRandomScore();
+
+        for (Integer score : assignment.getScores()) {
+            assertTrue(score >= 0 && score <= 100);
+        }
+    }
 }
