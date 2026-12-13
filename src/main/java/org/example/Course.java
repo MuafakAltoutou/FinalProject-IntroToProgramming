@@ -172,31 +172,37 @@ public class Course {
         return "" + score;
     }
 
-
     public String toSimplifiedString() {
-        return "Student{" +
-                "studentId='" + studentId + '\'' +
-                ", studentName='" + studentName + '\'' +
+        return "Course{" +
+                "courseId='" + courseId + '\'' +
+                ", courseName='" + courseName + '\'' +
+                ", credits=" + credits +
                 ", departmentName='" + department.getDepartmentName() + '\'' +
                 '}';
     }
 
     @Override
     public String toString() {
-        String message = "Student{" +
-                "studentId='" + studentId + '\'' +
-                ", studentName='" + studentName + '\'' +
-                ", gender=" + gender +
-                ", address=" + address +
-                ", department=" + department +
-                ", registeredCourses=[";
+        String message = "Course{" +
+                "courseId='" + courseId + '\'' +
+                ", courseName='" + courseName + '\'' +
+                ", credits=" + credits +
+                ", departmentName='" + department.getDepartmentName() + '\'' +
+                ", assignments=[";
 
-        for (Course course : registeredCourses) {
-            message += course.toSimplifiedString() + ", ";
+        for (Assignment assignment : assignments) {
+            message += assignment + ", ";
         }
 
-        message += "]}";
+        message += "], registeredStudents=[";
+
+        for (Student student : registeredStudents) {
+            message += student.toSimplifiedString() + ", ";
+        }
+
+        message += "]}\nisAssignmentWeightValid=" + isAssignmentWeightValid();
 
         return message;
     }
+
 }
