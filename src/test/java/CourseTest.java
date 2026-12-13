@@ -48,7 +48,7 @@ public class CourseTest {
         Department department = new Department("Computer Science");
         Course course = new Course("Programming", 3, department);
         Student student1 = new Student("Muafak Altoutou", Student.Gender.MALE, null, department);
-        Student student2 = new Student("Henry Smith", Student.Gender.FEMALE, null, department);
+        Student student2 = new Student("Henry Smith", Student.Gender.MALE, null, department);
 
         course.registerStudent(student1);
         course.registerStudent(student2);
@@ -61,6 +61,4 @@ public class CourseTest {
         assertEquals(70, result[0]);
         assertEquals(90, result[1]);
     }
-
-    
 }
