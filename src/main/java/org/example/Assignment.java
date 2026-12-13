@@ -15,6 +15,13 @@ public class Assignment {
 
     private static int nextId = 1;
 
+    public Assignment(String assignmentName, double weight) {
+        this.assignmentId = String.format("%03d", nextId++);
+        this.assignmentName = assignmentName;
+        this.weight = weight;
+        this.scores = new ArrayList<>();
+    }
+
     /**
      * generates a random score for every student in the assignment
      */
