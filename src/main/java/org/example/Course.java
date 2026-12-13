@@ -75,25 +75,19 @@ public class Course {
     }
 
     /**
-     * drops a course for this student, and removes the student's scores from the course
-     * @param course the course to drop
-     * @return true if the course was dropped, false if it was not registered
+     * adds a new assignment to the course, with a null score for every registered student
+     * @param assignmentName the name of the assignment
+     * @param weight the weight of the assignment
+     * @return true after the assignment is added
      */
-    public boolean dropCourse(Course course) {
-        if (!registeredCourses.contains(course)) {
-            return false;
+    public boolean addAssignment(String assignmentName, double weight) {
+        Assignment assignment = new Assignment(assignmentName, weight);
+
+        for (int i = 0; i < registeredStudents.size(); i++) {
+            assignment.getScores().add(null);
         }
 
-        registeredCourses.remove(course);
-
-        int idx = course.getRegisteredStudents().indexOf(this);
-
-        for (Assignment assignment : course.getAssignments()) {
-            assignment.getScores().remove(idx);
-        }
-
-        course.getFinalScores().remove(idx);
-        course.getRegisteredStudents().remove(idx);
+        assignments.add(assignment);
 
         return true;
     }
