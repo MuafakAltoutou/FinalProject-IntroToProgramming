@@ -51,6 +51,30 @@ public class Course {
     }
 
     /**
+     * calculates the weighted average score of every student, a missing score counts as 0
+     * @return an array with the weighted average of each student, in the order of registeredStudents
+     */
+    public int[] calcStudentsAverage() {
+        int[] averages = new int[registeredStudents.size()];
+
+        for (int i = 0; i < registeredStudents.size(); i++) {
+            double sum = 0;
+
+            for (Assignment assignment : assignments) {
+                Integer score = assignment.getScores().get(i);
+
+                if (score != null) {
+                    sum += score * assignment.getWeight() / 100;
+                }
+            }
+
+            averages[i] = (int) Math.round(sum);
+        }
+
+        return averages;
+    }
+
+    /**
      * drops a course for this student, and removes the student's scores from the course
      * @param course the course to drop
      * @return true if the course was dropped, false if it was not registered
