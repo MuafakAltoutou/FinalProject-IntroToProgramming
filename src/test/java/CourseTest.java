@@ -47,5 +47,20 @@ public class CourseTest {
         assertNull(course.getAssignments().get(1).getScores().get(0));
     }
 
+    @Test
+    @DisplayName("calcStudentsAverage: no scores yet")
+    void testCalcStudentsAverage_nullScores() {
+        Department department = new Department("Computer Science");
+        Course course = new Course("Programming", 3, department);
+        Student student = new Student("Muafak Altoutou", Student.Gender.MALE, null, department);
+
+        course.registerStudent(student);
+        course.addAssignment("Assignment01", 100);
+
+        int expResult = 0;
+        int[] result = course.calcStudentsAverage();
+        assertEquals(expResult, result[0]);
+    }
+
     
 }
