@@ -16,8 +16,18 @@ public class Course {
     private double credits;
     private Department department;
     private List<Assignment> assignments;
+    private List<Student> registeredStudents;
 
     static int nextId = 1;
+
+    public Course(String courseName, double credits, Department department) {
+        this.courseId = "C-" + department.getId() + "-" + String.format("%02d", nextId++);
+        this.courseName = courseName;
+        this.credits = credits;
+        this.department = department;
+        this.assignments = new ArrayList<>();
+        this.registeredStudents = new ArrayList<>();
+    }
 
     /**
      * checks if the sum of the weights of all assignments equals 100
