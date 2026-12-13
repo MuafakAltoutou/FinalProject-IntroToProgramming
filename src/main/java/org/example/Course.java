@@ -158,10 +158,21 @@ public class Course {
         return sum / count;
     }
 
+
     /**
-     * converts a student to a simple string with the id, name and department name
-     * @return the simplified string
+     * converts a score to a string, a missing score is shown as a dash
+     * @param score the score to convert
+     * @return the score as a string, or "-" if the score is null
      */
+    private static String scoreToString(Integer score) {
+        if (score == null) {
+            return "-";
+        }
+
+        return "" + score;
+    }
+
+
     public String toSimplifiedString() {
         return "Student{" +
                 "studentId='" + studentId + '\'' +
