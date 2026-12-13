@@ -62,5 +62,23 @@ public class CourseTest {
         assertEquals(expResult, result[0]);
     }
 
+    @Test
+    @DisplayName("calcStudentsAverage: 85.5 is rounded to 86")
+    void testCalcStudentsAverage_rounding() {
+        Department department = new Department("Computer Science");
+        Course course = new Course("Programming", 3, department);
+        Student student = new Student("Muafak Altoutou", Student.Gender.MALE, null, department);
+
+        course.registerStudent(student);
+        course.addAssignment("Assignment01", 50);
+        course.addAssignment("Exam01", 50);
+        course.getAssignments().get(0).getScores().set(0, 80);
+        course.getAssignments().get(1).getScores().set(0, 91);
+
+        int expResult = 86;
+        int[] result = course.calcStudentsAverage();
+        assertEquals(expResult, result[0]);
+    }
+
     
 }
