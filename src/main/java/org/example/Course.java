@@ -93,6 +93,21 @@ public class Course {
     }
 
     /**
+     * generates random scores for each assignment and student, and calculates the final score of each student
+     */
+    public void generateScores() {
+        for (Assignment assignment : assignments) {
+            assignment.generateRandomScore();
+        }
+
+        int[] averages = calcStudentsAverage();
+
+        for (int i = 0; i < averages.length; i++) {
+            finalScores.set(i, averages[i]);
+        }
+    }
+
+    /**
      * converts a student to a simple string with the id, name and department name
      * @return the simplified string
      */
