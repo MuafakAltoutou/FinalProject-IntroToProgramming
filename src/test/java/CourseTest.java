@@ -103,5 +103,5 @@ public class CourseTest {
         assertEquals(expResult, result);
     }
 
-    
+
 }

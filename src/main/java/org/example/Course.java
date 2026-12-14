@@ -34,7 +34,7 @@ public class Course {
      * checks if the sum of the weights of all assignments equals 100
      * @return true if the sum of the weights is 100, otherwise false
      */
-    boolean isAssignmentWeightValid() {
+    public boolean isAssignmentWeightValid() {
         double sum = 0;
 
         for (Assignment assignment : assignments) {
