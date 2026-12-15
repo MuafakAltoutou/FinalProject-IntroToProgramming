@@ -169,20 +169,6 @@ public class Course {
         return sum / count;
     }
 
-
-    /**
-     * converts a score to a string, a missing score is shown as a dash
-     * @param score the score to convert
-     * @return the score as a string, or "-" if the score is null
-     */
-    private static String scoreToString(Integer score) {
-        if (score == null) {
-            return "-";
-        }
-
-        return "" + score;
-    }
-
     public String toSimplifiedString() {
         return "Course{" +
                 "courseId='" + courseId + '\'' +
